@@ -1,0 +1,426 @@
+/* Advanced Video Game Effects for Game 1 */
+
+/* Cinematic Intro Animation */
+@keyframes cinematicZoom {
+    0% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.cinematic-intro {
+    animation: cinematicZoom 2s ease-out;
+}
+
+/* Glowing Text Effect */
+@keyframes textGlow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.5),
+                     0 0 20px rgba(0, 212, 255, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                     0 0 40px rgba(0, 212, 255, 0.6),
+                     0 0 60px rgba(0, 212, 255, 0.4);
+    }
+}
+
+.glow-text {
+    animation: textGlow 2s ease-in-out infinite;
+}
+
+/* Energy Shield Effect */
+@keyframes shieldPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.5),
+                    inset 0 0 20px rgba(0, 212, 255, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(0, 212, 255, 0.8),
+                    inset 0 0 40px rgba(0, 212, 255, 0.4);
+    }
+}
+
+.energy-shield {
+    position: relative;
+    animation: shieldPulse 2s ease-in-out infinite;
+}
+
+.energy-shield::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+    border-radius: inherit;
+    animation: rotate 3s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Holographic Effect */
+.holographic {
+    position: relative;
+    background: linear-gradient(
+        45deg,
+        rgba(0, 212, 255, 0.1) 0%,
+        rgba(255, 215, 0, 0.1) 25%,
+        rgba(255, 71, 87, 0.1) 50%,
+        rgba(46, 213, 115, 0.1) 75%,
+        rgba(0, 212, 255, 0.1) 100%
+    );
+    background-size: 400% 400%;
+    animation: holographicShift 5s ease infinite;
+}
+
+@keyframes holographicShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Particle Trail Effect */
+.particle-trail {
+    position: relative;
+}
+
+.particle-trail::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.3) 0%, transparent 70%);
+    animation: trailFade 1s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes trailFade {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+/* Screen Shake Effect */
+@keyframes screenShake {
+    0%, 100% { transform: translate(0, 0); }
+    10%, 30%, 50%, 70%, 90% { transform: translate(-5px, 5px); }
+    20%, 40%, 60%, 80% { transform: translate(5px, -5px); }
+}
+
+.screen-shake {
+    animation: screenShake 0.5s ease;
+}
+
+/* Power Up Effect */
+@keyframes powerUp {
+    0% {
+        transform: scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) rotate(180deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+.power-up {
+    animation: powerUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Laser Beam Effect */
+.laser-beam {
+    position: relative;
+    overflow: hidden;
+}
+
+.laser-beam::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 212, 255, 0.8),
+        transparent
+    );
+    animation: laserSweep 1.5s ease-in-out infinite;
+}
+
+@keyframes laserSweep {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Digital Glitch Effect */
+@keyframes glitch {
+    0%, 100% {
+        transform: translate(0);
+        filter: hue-rotate(0deg);
+    }
+    20% {
+        transform: translate(-2px, 2px);
+        filter: hue-rotate(90deg);
+    }
+    40% {
+        transform: translate(2px, -2px);
+        filter: hue-rotate(180deg);
+    }
+    60% {
+        transform: translate(-2px, -2px);
+        filter: hue-rotate(270deg);
+    }
+    80% {
+        transform: translate(2px, 2px);
+        filter: hue-rotate(360deg);
+    }
+}
+
+.glitch-effect {
+    animation: glitch 0.3s ease;
+}
+
+/* Warp Speed Effect */
+@keyframes warpSpeed {
+    0% {
+        transform: scaleX(1) translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scaleX(3) translateX(100%);
+        opacity: 0;
+    }
+}
+
+.warp-speed {
+    animation: warpSpeed 0.5s ease-out;
+}
+
+/* Energy Charge Effect */
+@keyframes energyCharge {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 20px rgba(0, 212, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0);
+    }
+}
+
+.energy-charge {
+    animation: energyCharge 1s ease-out infinite;
+}
+
+/* Quantum Fade Effect */
+@keyframes quantumFade {
+    0%, 100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+    50% {
+        opacity: 0.3;
+        filter: blur(5px);
+    }
+}
+
+.quantum-fade {
+    animation: quantumFade 2s ease-in-out infinite;
+}
+
+/* Neon Border Effect */
+.neon-border {
+    position: relative;
+    border: 2px solid transparent;
+}
+
+.neon-border::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(
+        45deg,
+        #00d4ff,
+        #ffd700,
+        #ff4757,
+        #2ed573,
+        #00d4ff
+    );
+    background-size: 400% 400%;
+    border-radius: inherit;
+    z-index: -1;
+    animation: neonFlow 3s ease infinite;
+}
+
+@keyframes neonFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Teleport Effect */
+@keyframes teleport {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(0) rotate(180deg);
+        opacity: 0;
+    }
+    51% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.teleport-effect {
+    animation: teleport 1s ease-in-out;
+}
+
+/* Matrix Rain Effect */
+@keyframes matrixRain {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+.matrix-rain {
+    animation: matrixRain 3s linear infinite;
+}
+
+/* Explosion Effect */
+@keyframes explosion {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+.explosion-effect {
+    animation: explosion 0.6s ease-out;
+}
+
+/* Ripple Effect */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.ripple-effect::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(0, 212, 255, 0.8);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: ripple 1s ease-out infinite;
+}
+
+/* Cyber Grid Background */
+.cyber-grid {
+    background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+}
+
+/* Scanline Effect */
+.scanline {
+    position: relative;
+    overflow: hidden;
+}
+
+.scanline::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(0, 212, 255, 0.5);
+    animation: scanlineMove 2s linear infinite;
+}
+
+@keyframes scanlineMove {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .energy-shield::before {
+        animation-duration: 2s;
+    }
+    
+    .holographic {
+        animation-duration: 3s;
+    }
+    
+    .laser-beam::before {
+        animation-duration: 1s;
+    }
+}

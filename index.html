@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز الألعاب التعليمية - Educational Games Hub</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Three.js for 3D background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header animate__animated animate__fadeInDown">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="logo-text">
+                    <h1 class="title">مركز الألعاب التعليمية</h1>
+                    <p class="subtitle">Educational Games Hub</p>
+                </div>
+            </div>
+            <p class="tagline">تعلم بطريقة ممتعة وتفاعلية</p>
+        </header>
+        
+        <!-- Games Grid -->
+        <main class="game-selection">
+            <!-- Game 1: Time Loop Challenge -->
+            <div class="game-card animate__animated animate__fadeInUp" data-game="1">
+                <div class="card-glow"></div>
+                <div class="card-number">01</div>
+                <div class="card-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="card-content">
+                    <h2>تحدي الحلقة الزمنية</h2>
+                    <p class="game-subtitle">Time Loop Challenge</p>
+                    <p class="description">وضع التعلم متعدد المسارات - استكشف الفيزياء والتاريخ والجغرافيا واللغات</p>
+                    <div class="game-features">
+                        <span class="feature"><i class="fas fa-atom"></i> فيزياء</span>
+                        <span class="feature"><i class="fas fa-landmark"></i> تاريخ</span>
+                        <span class="feature"><i class="fas fa-globe"></i> جغرافيا</span>
+                        <span class="feature"><i class="fas fa-language"></i> لغات</span>
+                    </div>
+                    <button class="btn-play" onclick="location.href='game1.html'">
+                        <i class="fas fa-play"></i>
+                        <span>ابدأ اللعب</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Game 2: The Blacklist -->
+            <div class="game-card animate__animated animate__fadeInUp" data-game="2" style="animation-delay: 0.2s">
+                <div class="card-glow"></div>
+                <div class="card-number">02</div>
+                <div class="card-icon fbi-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="card-content">
+                    <h2>The Blacklist - محقق FBI</h2>
+                    <p class="game-subtitle">FBI Investigation System</p>
+                    <p class="description">حقق في قضايا Blacklisters الخطرين، اجمع الأدلة، حلل الأنماط، واقبض على المجرمين</p>
+                    <div class="game-features">
+                        <span class="feature"><i class="fas fa-search"></i> تحقيق</span>
+                        <span class="feature"><i class="fas fa-fingerprint"></i> أدلة</span>
+                        <span class="feature"><i class="fas fa-brain"></i> تحليل</span>
+                        <span class="feature"><i class="fas fa-gavel"></i> عدالة</span>
+                    </div>
+                    <button class="btn-play fbi-btn" onclick="location.href='game2.html'">
+                        <i class="fas fa-play"></i>
+                        <span>ابدأ التحقيق</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Stats Footer -->
+        <footer class="footer animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
+            <div class="stat-box">
+                <i class="fas fa-gamepad"></i>
+                <div class="stat-content">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">ألعاب متاحة</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-brain"></i>
+                <div class="stat-content">
+                    <span class="stat-number">4+</span>
+                    <span class="stat-label">مجالات تعليمية</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-trophy"></i>
+                <div class="stat-content">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">تحديات</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 } },
+                color: { value: ['#00d4ff', '#ffd700', '#ff4757'] },
+                shape: { type: 'circle' },
+                opacity: { value: 0.6, random: true },
+                size: { value: 4, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#00d4ff',
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 3,
+                    direction: 'none',
+                    random: true,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'grab' },
+                    onclick: { enable: true, mode: 'push' },
+                    resize: true
+                },
+                modes: {
+                    grab: { distance: 200, line_linked: { opacity: 0.8 } },
+                    push: { particles_nb: 4 }
+                }
+            },
+            retina_detect: true
+        });
+
+        // 3D Background Animation with Three.js
+        const canvas = document.getElementById('bg-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.position.z = 5;
+
+        // Create floating geometric shapes
+        const geometry = new THREE.TorusGeometry(0.7, 0.2, 16, 100);
+        const material = new THREE.MeshBasicMaterial({ 
+            color: 0x00d4ff, 
+            wireframe: true,
+            transparent: true,
+            opacity: 0.3
+        });
+        const torus = new THREE.Mesh(geometry, material);
+        scene.add(torus);
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            torus.rotation.x += 0.01;
+            torus.rotation.y += 0.005;
+            torus.rotation.z += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // GSAP Animations for cards
+        gsap.from('.game-card', {
+            duration: 1,
+            y: 100,
+            opacity: 0,
+            stagger: 0.2,
+            ease: 'power3.out',
+            delay: 0.5
+        });
+
+        // Card hover effects
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card, {
+                    duration: 0.3,
+                    scale: 1.05,
+                    y: -10,
+                    ease: 'power2.out'
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    duration: 0.3,
+                    scale: 1,
+                    y: 0,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // Floating animation for icons
+        gsap.to('.card-icon', {
+            duration: 2,
+            y: -15,
+            repeat: -1,
+            yoyo: true,
+            ease: 'power1.inOut',
+            stagger: 0.3
+        });
+    </script>
+</body>
+</html>

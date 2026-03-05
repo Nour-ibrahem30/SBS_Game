@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Blacklist - Test Version</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/game2-advanced.css">
+    
+    <script>
+        console.log('🌐 HTML loaded at:', new Date().toLocaleTimeString());
+        console.log('📍 URL:', window.location.href);
+    </script>
+</head>
+<body>
+    <script>console.log('📄 Body started');</script>
+    
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="fbi-logo">
+                <div class="logo-circle">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">FBI</div>
+                <div class="logo-subtext">Federal Bureau of Investigation</div>
+            </div>
+            <h2 id="loadingTitle">جاري تهيئة نظام التحقيق...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <p class="loading-text" id="loadingText">تحميل قاعدة البيانات...</p>
+            <div class="loading-stats">
+                <div class="stat">
+                    <i class="fas fa-database"></i>
+                    <span id="dbCount">0</span> Blacklisters
+                </div>
+                <div class="stat">
+                    <i class="fas fa-file-alt"></i>
+                    <span id="caseCount">0</span> Cases
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container" id="mainContainer" style="display: none;"></div>
+
+    <script>console.log('📄 Body elements created');</script>
+
+    <!-- Load Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/leader-line@1.0.7/leader-line.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <script>console.log('📚 Libraries loaded');</script>
+    
+    <!-- Load Sound System (optional) -->
+    <script>
+        // Define SoundSystem class inline if not loaded
+        if (typeof SoundSystem === 'undefined') {
+            console.log('⚠️ Creating dummy SoundSystem class');
+            class SoundSystem {
+                constructor() {
+                    this.isMuted = false;
+                }
+                play(sound) {
+                    // Dummy function
+                }
+                toggleMute() {
+                    this.isMuted = !this.isMuted;
+                    return this.isMuted;
+                }
+            }
+        }
+    </script>
+    
+    <!-- Load Minimal Game Script -->
+    <script src="js/game2-minimal.js"></script>
+    
+    <!-- Particles initialization -->
+    <script>
+        console.log('🎨 Setting up particles...');
+        window.addEventListener('load', function() {
+            console.log('🎨 Window loaded, initializing particles...');
+            if (typeof particlesJS !== 'undefined') {
+                try {
+                    particlesJS('particles-js', {
+                        particles: {
+                            number: { value: 80, density: { enable: true, value_area: 800 } },
+                            color: { value: '#00d4ff' },
+                            shape: { type: 'circle' },
+                            opacity: { value: 0.5, random: false },
+                            size: { value: 3, random: true },
+                            line_linked: {
+                                enable: true,
+                                distance: 150,
+                                color: '#00d4ff',
+                                opacity: 0.4,
+                                width: 1
+                            },
+                            move: {
+                                enable: true,
+                                speed: 2,
+                                direction: 'none',
+                                random: false,
+                                straight: false,
+                                out_mode: 'out',
+                                bounce: false
+                            }
+                        },
+                        interactivity: {
+                            detect_on: 'canvas',
+                            events: {
+                                onhover: { enable: true, mode: 'repulse' },
+                                onclick: { enable: true, mode: 'push' },
+                                resize: true
+                            }
+                        },
+                        retina_detect: true
+                    });
+                    console.log('✅ Particles initialized successfully');
+                } catch (e) {
+                    console.error('❌ Particles error:', e);
+                }
+            } else {
+                console.warn('⚠️ particlesJS not available');
+            }
+        });
+    </script>
+    
+    <script>console.log('📄 Body ended');</script>
+</body>
+</html>

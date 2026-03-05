@@ -1,0 +1,562 @@
+/* Enhanced FBI Investigation System - Premium Design */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@300;400;600;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-dark: #0a0e27;
+    --secondary-dark: #1a1f3a;
+    --accent-blue: #00d4ff;
+    --accent-gold: #ffd700;
+    --danger-red: #ff4757;
+    --success-green: #2ed573;
+    --text-light: #e4e4e4;
+    --fbi-blue: #003f87;
+    --neon-blue: #00f3ff;
+    --neon-purple: #bf00ff;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #000;
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+
+/* Enhanced Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #000428 0%, #004e92 50%, #000428 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.loading-content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* FBI Logo with 3D Effect */
+.fbi-logo {
+    margin-bottom: 50px;
+    animation: fadeInDown 1s ease;
+    perspective: 1000px;
+}
+
+.logo-circle {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 30px;
+    background: linear-gradient(135deg, #003f87, #00d4ff, #003f87);
+    background-size: 200% 200%;
+    animation: pulse 2s ease-in-out infinite, gradientRotate 5s linear infinite;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    color: white;
+    box-shadow: 
+        0 0 60px rgba(0, 212, 255, 0.8),
+        0 0 100px rgba(0, 212, 255, 0.4),
+        inset 0 0 40px rgba(255, 255, 255, 0.2);
+    border: 6px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.logo-circle::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 50%;
+    border: 2px solid var(--neon-blue);
+    opacity: 0.5;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes gradientRotate {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 60px rgba(0, 212, 255, 0.8);
+    }
+    50% { 
+        transform: scale(1.05);
+        box-shadow: 0 0 100px rgba(0, 212, 255, 1);
+    }
+}
+
+.logo-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 
+        0 0 30px rgba(0, 212, 255, 1),
+        0 0 60px rgba(0, 212, 255, 0.5);
+    letter-spacing: 15px;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { 
+        text-shadow: 
+            0 0 30px rgba(0, 212, 255, 1),
+            0 0 60px rgba(0, 212, 255, 0.5);
+    }
+    50% { 
+        text-shadow: 
+            0 0 40px rgba(0, 212, 255, 1),
+            0 0 80px rgba(0, 212, 255, 0.8),
+            0 0 120px rgba(0, 212, 255, 0.4);
+    }
+}
+
+.logo-subtext {
+    font-size: 1rem;
+    color: var(--accent-gold);
+    margin-top: 15px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: fadeIn 2s ease;
+}
+
+#loadingTitle {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+}
+
+/* Enhanced Loading Bar */
+.loading-bar {
+    width: 400px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 30px auto;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 
+        0 0 20px rgba(0, 212, 255, 0.2),
+        inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.loading-progress {
+    height: 100%;
+    background: linear-gradient(90deg, 
+        #00d4ff 0%, 
+        #667eea 25%, 
+        #00d4ff 50%, 
+        #667eea 75%, 
+        #00d4ff 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+    border-radius: 20px;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.loading-text {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: var(--accent-blue);
+    animation: fadeIn 1s ease;
+}
+
+.loading-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    background: rgba(255, 215, 0, 0.1);
+    padding: 15px 25px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.stat i {
+    font-size: 1.5rem;
+}
+
+/* Main Container */
+.main-container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Case Selection Screen */
+.case-selection-screen {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Enhanced Header */
+.detective-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, rgba(0, 63, 135, 0.3), rgba(0, 212, 255, 0.1));
+    border-radius: 20px;
+    margin-bottom: 50px;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+.fbi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #003f87, #00d4ff);
+    padding: 15px 30px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+    animation: fadeInDown 1s ease;
+}
+
+.fbi-badge i {
+    font-size: 2rem;
+}
+
+.fbi-badge span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.detective-header h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #00d4ff, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeIn 1.5s ease;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    opacity: 0.9;
+}
+
+/* Enhanced Cases Grid */
+.cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+/* Premium Case Cards */
+.case-card {
+    background: linear-gradient(135deg, rgba(26, 31, 58, 0.9), rgba(10, 14, 39, 0.9));
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    border: 2px solid rgba(0, 212, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.case-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.case-card:hover::before {
+    left: 100%;
+}
+
+.case-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--accent-blue);
+    box-shadow: 
+        0 20px 60px rgba(0, 212, 255, 0.4),
+        0 0 40px rgba(0, 212, 255, 0.2),
+        inset 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+.case-number {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    animation: fadeInLeft 0.8s ease;
+}
+
+.case-icon {
+    font-size: 3rem;
+    text-align: center;
+    margin: 20px 0;
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.case-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--accent-blue);
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.case-type {
+    color: #aaa;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.case-difficulty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 10px;
+    border-right: 3px solid var(--accent-gold);
+}
+
+.case-difficulty i {
+    color: var(--accent-gold);
+}
+
+/* Enhanced Button */
+.btn-investigate {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-investigate::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-investigate:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-investigate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+}
+
+.btn-investigate:active {
+    transform: translateY(0);
+}
+
+.btn-investigate i {
+    margin-left: 10px;
+}
+
+/* Stats Panel */
+.stats-panel {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(0, 63, 135, 0.2), rgba(0, 212, 255, 0.1));
+    border-radius: 20px;
+    border: 2px solid rgba(0, 212, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.3rem;
+    color: var(--accent-blue);
+    padding: 15px 30px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 15px;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+}
+
+.stat-item i {
+    font-size: 2rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .cases-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .detective-header h1 {
+        font-size: 2rem;
+    }
+    
+    .logo-text {
+        font-size: 2.5rem;
+        letter-spacing: 8px;
+    }
+    
+    .loading-bar {
+        width: 300px;
+    }
+    
+    .stats-panel {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* SweetAlert2 Custom Styling */
+.swal2-popup {
+    background: linear-gradient(135deg, #1a1f3a, #0a0e27) !important;
+    border: 2px solid rgba(0, 212, 255, 0.3) !important;
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.3) !important;
+}
+
+.swal2-title {
+    color: var(--accent-blue) !important;
+    font-family: 'Cairo', sans-serif !important;
+}
+
+.swal2-html-container {
+    color: var(--text-light) !important;
+}
+
+.swal2-confirm {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4) !important;
+}
+
+.swal2-cancel {
+    background: rgba(255, 71, 87, 0.8) !important;
+}

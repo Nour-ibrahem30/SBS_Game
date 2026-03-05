@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Game 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .debug-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00d4ff;
+        }
+        
+        .status {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #00d4ff;
+        }
+        
+        .status.success {
+            border-left-color: #00ff00;
+        }
+        
+        .status.error {
+            border-left-color: #ff0000;
+        }
+        
+        .status.warning {
+            border-left-color: #ffaa00;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        #output {
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>🔍 Game 2 - Debug Mode</h1>
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button class="btn" onclick="testDatabase()">📊 Test Database</button>
+            <button class="btn" onclick="testLibraries()">📚 Test Libraries</button>
+            <button class="btn" onclick="startGame()">🎮 Start Game</button>
+        </div>
+        
+        <div id="output"></div>
+    </div>
+    
+    <!-- Load all libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/leader-line@1.0.7/leader-line.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <script>
+        const output = document.getElementById('output');
+        
+        function addStatus(message, type = 'success') {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.innerHTML = message;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        function clearOutput() {
+            output.innerHTML = '';
+        }
+        
+        async function testDatabase() {
+            clearOutput();
+            addStatus('🔄 Testing database loading...', 'warning');
+            
+            try {
+                const response = await fetch('blacklisters-database.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                addStatus(`✅ Database loaded successfully!`, 'success');
+                addStatus(`📊 Total cases: ${data.length}`, 'success');
+                addStatus(`📝 First case: ${data[0].name}`, 'success');
+                addStatus(`📝 Last case: ${data[data.length - 1].name}`, 'success');
+                
+            } catch (error) {
+                addStatus(`❌ Database loading failed: ${error.message}`, 'error');
+            }
+        }
+        
+        function testLibraries() {
+            clearOutput();
+            addStatus('🔄 Testing libraries...', 'warning');
+            
+            const libraries = {
+                'GSAP': typeof gsap !== 'undefined',
+                'Anime.js': typeof anime !== 'undefined',
+                'Chart.js': typeof Chart !== 'undefined',
+                'Typed.js': typeof Typed !== 'undefined',
+                'SweetAlert2': typeof Swal !== 'undefined',
+                'Particles.js': typeof particlesJS !== 'undefined',
+                'LeaderLine': typeof LeaderLine !== 'undefined',
+                'Sortable.js': typeof Sortable !== 'undefined',
+                'Three.js': typeof THREE !== 'undefined',
+                'Howler.js': typeof Howl !== 'undefined'
+            };
+            
+            let allLoaded = true;
+            for (const [name, loaded] of Object.entries(libraries)) {
+                if (loaded) {
+                    addStatus(`✅ ${name} loaded`, 'success');
+                } else {
+                    addStatus(`❌ ${name} NOT loaded`, 'error');
+                    allLoaded = false;
+                }
+            }
+            
+            if (allLoaded) {
+                addStatus('🎉 All libraries loaded successfully!', 'success');
+            } else {
+                addStatus('⚠️ Some libraries failed to load', 'warning');
+            }
+        }
+        
+        function startGame() {
+            addStatus('🚀 Redirecting to game...', 'warning');
+            setTimeout(() => {
+                window.location.href = 'game2.html';
+            }, 1000);
+        }
+        
+        // Auto-test on load
+        window.addEventListener('load', () => {
+            addStatus('🎮 Debug mode ready!', 'success');
+            addStatus('👆 Click buttons above to test', 'warning');
+        });
+    </script>
+</body>
+</html>
